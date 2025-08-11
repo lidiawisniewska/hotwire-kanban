@@ -1,0 +1,15 @@
+<div id= <%= dom_id(board)%> class="col-3 my-3">
+  <div class="card border border-primary-grey-200">
+    <%= render partial: 'boards/board_header', locals: { board: board } %>
+    <div class="card-body bg-primary-grey-100">
+      <div class="card-text">
+        <p>
+          <%= "Columns: #{board.board_columns.size}" %>
+        </p>
+        <p>
+          <%= "Cards: #{board.board_columns.joins(:cards).count}" %>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

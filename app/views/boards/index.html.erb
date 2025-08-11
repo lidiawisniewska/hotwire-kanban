@@ -5,27 +5,15 @@
       Boards
     </h1>
     <div>
-      <%= link_to 'New Board', new_board_path, class: 'btn btn-outline-primary' %>
+      <%= turbo_frame_tag(Board.new) do %>
+        <%= link_to 'New Board', new_board_path, class: 'btn btn-outline-primary' %>
+      <% end %>
     </div>
   </div>
 </div>
 
-<div class="row w-100">
+<div id="boards" class="row w-100">
   <% @boards.each do |board| %>
-    <div id= <%= dom_id(board)%> class="col-3 my-3">
-      <div class="card border border-primary-grey-200">
-        <%= render partial: 'boards/board_header', locals: { board: board } %>
-        <div class="card-body bg-primary-grey-100">
-          <div class="card-text">
-            <p>
-              <%= "Columns: #{board.board_columns.size}" %>
-            </p>
-            <p>
-              <%= "Cards: #{board.board_columns.joins(:cards).count}" %>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <%= render 'boards/board', board: board %>
   <% end %>
 </div>
