@@ -5,9 +5,7 @@
       Boards
     </h1>
     <div>
-      <%= turbo_frame_tag(Board.new) do %>
-        <%= link_to 'New Board', new_board_path, class: 'btn btn-outline-primary' %>
-      <% end %>
+      <%= render 'boards/new_board' %>
     </div>
   </div>
 </div>
